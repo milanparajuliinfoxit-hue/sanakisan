@@ -1,6 +1,7 @@
 const { ValidationError } = require('joi')
 const CustomErrorHandler = require('./CustomErrorHandler')
 const { NODE_ENV } = require('../config/constant')
+const logger = require('../config/winstonLoggerConfig')
 
 const errorHandler = (err, req, res, next) => {
 
@@ -25,6 +26,12 @@ const errorHandler = (err, req, res, next) => {
             message: err.message
         }
     }
+
+    // Log every error with context: method, url, status, stack trace
+    logger.error(
+        `${req.method} ${req.originalUrl} - Status: ${statusCode} - ${err.message}`,
+        { stack: err.stack }
+    )
 
     res.status(statusCode).json(data)
 

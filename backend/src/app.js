@@ -4,7 +4,6 @@ const app = express();
 const helmet = require("helmet");
 const cors = require("cors");
 const path = require("path");
-const logger = require("./config/winstonLoggerConfig");
 const errorHandler = require("./utils/errorHandler");
 const {
   NODE_ENV,
@@ -30,7 +29,8 @@ const committeePositionRoutes = require("./routes/committeePositionRoutes");
 const contactMessageRoutes = require("./routes/contactMessageRoutes");
 const dashboardController = require("./controller/dashboardController");
 const auth = require("./middlewares/auth");
-
+const logger = require("./config/winstonLoggerConfig")
+const requestLogger = require("./middlewares/requestLogger");
 // CORS Options
 const corsOptions = {
   origin: [
@@ -47,6 +47,7 @@ app.use(cors(corsOptions));
 app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(requestLogger);
 
 //CORP header for image  access issues
 app.use((req, res, next) => {
